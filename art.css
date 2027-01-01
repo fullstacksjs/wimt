@@ -1,0 +1,246 @@
+.art {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.88;
+  border-radius: 13px;
+  font-size: 0;
+  background: #eee;
+  color: #101010;
+  filter: grayscale(1);
+}
+.art > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.art svg:not([viewBox='0 0 300 94']) {
+  width: 1em;
+  height: 1em;
+}
+.art:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #0000000a;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cover1 {
+  background:
+    radial-gradient(ellipse at 30% 0%, #fafafa, transparent 70%),
+    linear-gradient(140deg, #cecece, #e7e7e7 52%, #c2c2c2);
+}
+.recorder {
+  width: 72%;
+  border-radius: 4cqw;
+  padding: 4cqw;
+  background: #fff;
+  box-shadow:
+    0 6cqw 9cqw -2cqw #0003,
+    0 1cqw 1cqw #00000008;
+  font-size: 3.3cqw;
+  letter-spacing: -0.05em;
+}
+.recorder > div,
+.play,
+.wave,
+.finance span,
+.sum,
+.sum small,
+.overview,
+.commit,
+.flash,
+.custom {
+  display: flex;
+  align-items: center;
+}
+.recorder > div:first-child {
+  gap: 1cqw;
+  font-size: 3.6cqw;
+}
+.recorder svg:first-child {
+  font-size: 4.7cqw;
+  stroke-width: 2.6;
+}
+.recorder svg:last-child:not(:only-child) {
+  margin-left: auto;
+  color: #777;
+  font-size: 4cqw;
+}
+.recorder > div + div {
+  margin-top: 3cqw;
+  gap: 3cqw;
+  height: 13cqw;
+}
+.play {
+  justify-content: center;
+  color: white;
+  background: #101010;
+  border-radius: 50%;
+  width: 9cqw;
+  height: 9cqw;
+  padding-left: 0.5cqw;
+}
+.play svg:first-child {
+  font-size: 3.6cqw;
+}
+.wave {
+  flex: 1;
+  justify-content: space-between;
+}
+.wave i {
+  background: black;
+  width: 0.42cqw;
+  border-radius: 1cqw;
+}
+.recorder small {
+  font-size: 2.7cqw;
+  letter-spacing: -0.02em;
+  color: #666;
+  font-weight: 500;
+}
+.cover2,
+.cover5,
+.cover7,
+.cover8 {
+  background: center 65% / cover;
+}
+.cover2 {
+  background-image: linear-gradient(#0003, #0006), url(/mountain.jpg);
+  background-position: 50% 70%;
+}
+.wander {
+  font:
+    normal 15cqw 'Instrument Serif',
+    serif;
+  color: #fff;
+  letter-spacing: -0.04em;
+  text-shadow: 0 1cqw 4cqw #0003;
+}
+.cover3 {
+  background: linear-gradient(125deg, #d2d2d2, #f4f4f4 40%, #dcdcdc);
+}
+.finance {
+  background: linear-gradient(120deg, #292929, #080808);
+  color: white;
+  width: 71%;
+  padding: 4.5cqw 5cqw;
+  position: absolute;
+  top: 7cqw;
+  border-radius: 4cqw;
+  box-shadow: 0 4cqw 6cqw #0004;
+}
+.finance > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.overview {
+  justify-content: space-between;
+  font-size: 3.9cqw;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.overview span {
+  gap: 1cqw;
+}
+.overview span svg {
+  stroke-width: 3;
+}
+.balance {
+  font-size: 2.6cqw;
+  color: #bbb;
+  margin: 4cqw 0 0.7cqw;
+}
+.sum {
+  font-size: 6.5cqw;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  gap: 2cqw;
+  margin-bottom: 3cqw;
+}
+.sum small {
+  padding: 0.75cqw 1.4cqw;
+  gap: 0.45cqw;
+  background: #ffffff20;
+  font-size: 2.25cqw;
+  letter-spacing: 0;
+  border-radius: 4cqw;
+}
+.cover4 {
+  background:
+    repeating-radial-gradient(ellipse at 110% 160%, transparent 0 3cqw, #ffffff19 3.2cqw 3.3cqw),
+    #111;
+  color: #fff;
+}
+.commit,
+.custom,
+.flash {
+  font-size: 8cqw;
+  letter-spacing: -0.06em;
+  font-weight: 650;
+  gap: 2cqw;
+}
+.commit svg:first-child,
+.flash svg:first-child {
+  font-size: 1.2em;
+  stroke-width: 2.4;
+}
+.cover5 {
+  background-image: url(/flowers.jpg);
+}
+.palette {
+  display: flex;
+  width: 56%;
+  height: 40%;
+  border-radius: 3cqw;
+  overflow: hidden;
+  box-shadow: 0 2cqw 8cqw #0004;
+  border: 0.8cqw solid white;
+}
+.palette i {
+  flex: 1;
+}
+.cover6 {
+  background:
+    radial-gradient(#0002 0.23cqw, transparent 0.3cqw) 0 0 / 3cqw 3cqw,
+    #efefef;
+}
+.flash {
+  background: white;
+  border-radius: 3cqw;
+  width: 57%;
+  height: 62%;
+  justify-content: center;
+  transform: rotate(-8deg);
+  box-shadow:
+    0 0.4cqw 2cqw #0002,
+    2cqw 2cqw #ddd,
+    4cqw 4cqw white,
+    5cqw 5cqw 5cqw #0003;
+}
+.cover7 {
+  background-image: url(/water.jpg);
+}
+.cover8 {
+  background-image: linear-gradient(#0005, #0005), url(/lake.jpg);
+  color: white;
+}
+.cover9,
+.cover0 {
+  background: linear-gradient(145deg, #eee, #bbb);
+}
+.custom {
+  font-size: 6cqw;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+.custom svg {
+  flex-shrink: 0;
+}
