@@ -1,0 +1,47 @@
+name: Deploy wimt
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wimt-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run build
+      - name: Send release to server
+        env:
+          DEPLOY_KEY: ${{ secrets.WIMT_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.WIMT_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.WIMT_DEPLOY_HOST }}
+        shell: bash
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/wimt"
+          trap 'rm -f "$key" "$key.hosts"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$key.hosts"
+          tar -cf - dist package.json production.js server.js categories.js seed.js |
+            ssh -T -i "$key" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$key.hosts" \
+              "$DEPLOY_HOST" "deploy $GITHUB_SHA"

@@ -37,3 +37,15 @@ The browser test uses an in-memory database and two isolated sessions. It uses s
 This is a local MVP. A browser cookie identifies each visitor. Clearing cookies loses access to that profile. Sharing copies a project URL on the current host, so recipients need access to that host. Before a public launch, add recoverable accounts, moderation and abuse controls, pagination, and a production HTTP server with persistent storage.
 
 Sample photography comes from Unsplash and demo portraits from Pravatar. Inter and Instrument Serif are served locally through Fontsource.
+
+## Deployment
+
+Pushes to main and manual runs on main use the GitHub Actions production environment.
+The workflow tests the app, builds the client and streams the release over SSH.
+The server runs `node production.js` with Node 24, a persistent `WIMT_DB` path and
+`WIMT_DEMO=0`. The app serves the build and API together on port 3000 inside Docker.
+Check `/healthz` for readiness. Only the server's loopback interface exposes the container.
+
+The production environment supplies `WIMT_DEPLOY_HOST` (user@host), `WIMT_KNOWN_HOSTS`
+and `WIMT_DEPLOY_KEY`. The key is restricted to the server's deployment script.
+A failed startup restores the previous container. Database changes survive rollback.
